@@ -1,0 +1,149 @@
+import React from 'react';
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Progress } from "@/components/ui/progress";
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
+import { PiggyBank, TrendingUp, CalendarCheck2 } from 'lucide-react';
+
+const HomeScreen = () => {
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-purple-50 via-white to-purple-100">
+      <header className="flex items-center justify-between p-6 md:p-8">
+        <div className="flex items-center space-x-4">
+          <img src="/mnt/data/new_logo.png" alt="Nesto logo" className="h-10 w-10 rounded-full shadow-md" />
+          <h1 className="text-3xl font-semibold text-purple-700 tracking-wide">Nesto</h1>
+        </div>
+        <Button className="hidden md:block bg-purple-700 hover:bg-purple-800 text-white px-6 py-3 rounded-xl shadow-lg">
+          Sign In
+        </Button>
+      </header>
+
+      <main className="container mx-auto px-4 py-8 space-y-12">
+        <section className="text-center space-y-4">
+          <h2 className="text-4xl md:text-5xl font-bold text-gray-800">
+            Your Journey to Financial Freedom Starts Here
+          </h2>
+          <p className="text-lg md:text-xl text-gray-600 max-w-2xl mx-auto">
+            Build and manage your personalised roadmap for life goals, from buying a house to starting your dream business. Let AI guide you every step of the way.
+          </p>
+          <Button className="bg-purple-700 hover:bg-purple-800 text-white px-8 py-4 rounded-xl shadow-lg text-lg mt-4">
+            Get Started
+          </Button>
+        </section>
+
+        <section className="grid gap-6 md:grid-cols-3">
+          {/* Feature cards */}
+          <Card className="bg-white shadow-lg rounded-2xl p-6 hover:shadow-2xl transition">
+            <CardHeader className="flex items-center space-x-3">
+              <PiggyBank className="h-7 w-7 text-purple-700" />
+              <h3 className="text-xl font-semibold text-gray-800">Savings Goals</h3>
+            </CardHeader>
+            <CardContent>
+              <p className="text-sm text-gray-600">
+                Set and track savings for everything from a new gadget to your dream wedding. Watch your progress grow over time.
+              </p>
+            </CardContent>
+          </Card>
+
+          <Card className="bg-white shadow-lg rounded-2xl p-6 hover:shadow-2xl transition">
+            <CardHeader className="flex items-center space-x-3">
+              <TrendingUp className="h-7 w-7 text-purple-700" />
+              <h3 className="text-xl font-semibold text-gray-800">Investments</h3>
+            </CardHeader>
+            <CardContent>
+              <p className="text-sm text-gray-600">
+                Explore diversified portfolios and invest with confidence. AI insights to help you grow wealth steadily.
+              </p>
+            </CardContent>
+          </Card>
+
+          <Card className="bg-white shadow-lg rounded-2xl p-6 hover:shadow-2xl transition">
+            <CardHeader className="flex items-center space-x-3">
+              <CalendarCheck2 className="h-7 w-7 text-purple-700" />
+              <h3 className="text-xl font-semibold text-gray-800">Budget & Planning</h3>
+            </CardHeader>
+            <CardContent>
+              <p className="text-sm text-gray-600">
+                Plan your monthly budget, monitor expenses, and allocate funds to achieve long-term goals without stress.
+              </p>
+            </CardContent>
+          </Card>
+        </section>
+
+        <section className="mt-8">
+          <h3 className="text-2xl font-semibold text-gray-800 mb-4">Your Path</h3>
+          <Tabs defaultValue="house" className="bg-white/70 rounded-2xl p-6 shadow-lg">
+            <TabsList className="grid grid-cols-3 gap-4">
+              <TabsTrigger value="house" className="rounded-xl px-4 py-2 text-gray-700 data-[state=active]:bg-purple-700 data-[state=active]:text-white">
+                Buy a House
+              </TabsTrigger>
+              <TabsTrigger value="business" className="rounded-xl px-4 py-2 text-gray-700 data-[state=active]:bg-purple-700 data-[state=active]:text-white">
+                Start Business
+              </TabsTrigger>
+              <TabsTrigger value="wedding" className="rounded-xl px-4 py-2 text-gray-700 data-[state=active]:bg-purple-700 data-[state=active]:text-white">
+                Wedding
+              </TabsTrigger>
+            </TabsList>
+
+            <TabsContent value="house" className="mt-6">
+              <div className="grid md:grid-cols-2 gap-6">
+                <Card className="p-6 shadow-md rounded-2xl">
+                  <h4 className="text-lg font-semibold mb-2">Mortgage Savings</h4>
+                  <Progress value={45} className="h-2 rounded-full bg-purple-100 mb-2" indicatorClassName="bg-purple-600" />
+                  <p className="text-sm text-gray-600">You’re 45% towards your goal of £40k</p>
+                </Card>
+                <Card className="p-6 shadow-md rounded-2xl">
+                  <h4 className="text-lg font-semibold mb-2">Investment Portfolio</h4>
+                  <p className="text-sm text-gray-600">Low-risk index funds • Avg return 6%</p>
+                  <Button className="mt-4 bg-purple-700 hover:bg-purple-800 text-white rounded-xl px-4 py-2">
+                    View Details
+                  </Button>
+                </Card>
+              </div>
+            </TabsContent>
+
+            <TabsContent value="business" className="mt-6">
+              <div className="grid md:grid-cols-2 gap-6">
+                <Card className="p-6 shadow-md rounded-2xl">
+                  <h4 className="text-lg font-semibold mb-2">Seed Fund</h4>
+                  <Progress value={30} className="h-2 rounded-full bg-purple-100 mb-2" indicatorClassName="bg-purple-600" />
+                  <p className="text-sm text-gray-600">£15k saved of £50k</p>
+                </Card>
+                <Card className="p-6 shadow-md rounded-2xl">
+                  <h4 className="text-lg font-semibold mb-2">Market Research</h4>
+                  <p className="text-sm text-gray-600">Next Milestone: Business plan</p>
+                  <Button className="mt-4 bg-purple-700 hover:bg-purple-800 text-white rounded-xl px-4 py-2">
+                    Learn More
+                  </Button>
+                </Card>
+              </div>
+            </TabsContent>
+
+            <TabsContent value="wedding" className="mt-6">
+              <div className="grid md:grid-cols-2 gap-6">
+                <Card className="p-6 shadow-md rounded-2xl">
+                  <h4 className="text-lg font-semibold mb-2">Wedding Fund</h4>
+                  <Progress value={60} className="h-2 rounded-full bg-purple-100 mb-2" indicatorClassName="bg-purple-600" />
+                  <p className="text-sm text-gray-600">£12k saved of £20k</p>
+                </Card>
+                <Card className="p-6 shadow-md rounded-2xl">
+                  <h4 className="text-lg font-semibold mb-2">Gift Registry</h4>
+                  <p className="text-sm text-gray-600">Manage contributions & thank guests</p>
+                  <Button className="mt-4 bg-purple-700 hover:bg-purple-800 text-white rounded-xl px-4 py-2">
+                    Set up
+                  </Button>
+                </Card>
+              </div>
+            </TabsContent>
+          </Tabs>
+        </section>
+      </main>
+
+      <footer className="py-8 text-center text-sm text-gray-500">
+        <p>© {new Date().getFullYear()} Nesto Ltd. All rights reserved.</p>
+      </footer>
+    </div>
+  );
+};
+
+export default HomeScreen;
